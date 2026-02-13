@@ -1,16 +1,37 @@
 
-
-// import React from "react";
-// import logo from "../assets/logo.png"; // use your actual logo
+// import React, { useState } from "react";
+// import { NavLink } from "react-router-dom";
+// import logo from "../assets/logo.png";
 
 // const Header = () => {
+//   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+//   const [openDropdown, setOpenDropdown] = useState(null);
+
+//   const toggleMobileMenu = () => {
+//     setMobileMenuOpen(!mobileMenuOpen);
+//     setOpenDropdown(null);
+//   };
+
+//   const toggleDropdown = (menuName) => {
+//     if (openDropdown === menuName) {
+//       setOpenDropdown(null);
+//     } else {
+//       setOpenDropdown(menuName);
+//     }
+//   };
+
+//   const closeMenus = () => {
+//     setMobileMenuOpen(false);
+//     setOpenDropdown(null);
+//   };
+
 //   return (
 //     <header>
 //       {/* ========== TOP INFO BAR ========== */}
 //       <div className="top-bar">
 //         <span>📞 020 26855460 / 26856141</span>
-//         <span>📧 ayodhyatrust@gmail.com</span>
-//         <span>
+//         <span className="top-email">📧 ayodhyatrust@gmail.com</span>
+//         <span className="top-address">
 //           📍 51/2 Vikas Nagar, Near SRPF Gate No-2, Wanwadi, Pune 411040
 //         </span>
 //       </div>
@@ -25,65 +46,369 @@
 //           />
 //           <h1>Ayodhya Charitable Trust</h1>
 //         </div>
+
+//         {/* ========== MOBILE MENU BUTTON ========== */}
+//         <button className="mobile-menu-button" onClick={toggleMobileMenu}>
+//           ☰
+//         </button>
 //       </div>
 
-//       {/* ========== TABLE-LIKE NAVBAR ========== */}
-//       <nav className="table-nav">
+//       {/* ========== NAVBAR WITH ROUTES ========== */}
+//       <nav className={`table-nav ${mobileMenuOpen ? "mobile-open" : ""}`}>
 //         <div className="nav-row">
-//           <div className="nav-cell active">Home</div>
+//           <NavLink
+//             to="/"
+//             className={({ isActive }) =>
+//               isActive ? "nav-cell active" : "nav-cell"
+//             }
+//             onClick={closeMenus}
+//           >
+//             Home
+//           </NavLink>
 
-//           {/* ABOUT ACT DROPDOWN (EXACT STYLE LIKE IMAGE) */}
+//           {/* ABOUT ACT DROPDOWN */}
 //           <div className="nav-cell dropdown-container">
-//             About ACT ▾
-
-//             <div className="dropdown-menu">
-//               <div className="dropdown-item">Chairman Message</div>
-//               <div className="dropdown-item">Objectives</div>
-//               <div className="dropdown-item">Recognition & Affiliation</div>
-//               <div className="dropdown-item">
+//             <div
+//               className="dropdown-trigger"
+//               onClick={() => toggleDropdown("about")}
+//             >
+//               About ACT ▾
+//             </div>
+//             <div
+//               className={`dropdown-menu ${openDropdown === "about" ? "open" : ""}`}
+//             >
+//               <NavLink
+//                 to="/chairman-message"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Chairman Message
+//               </NavLink>
+//               <NavLink
+//                 to="/objectives"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Objectives
+//               </NavLink>
+//               <NavLink
+//                 to="/recognition"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Recognition & Affiliation
+//               </NavLink>
+//               <NavLink
+//                 to="/management-committee"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
 //                 Management Committee Members
-//               </div>
-//               <div className="dropdown-item">Awards and Achievement</div>
-//               <div className="dropdown-item">Career</div>
+//               </NavLink>
+//               <NavLink
+//                 to="/awards"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Awards and Achievement
+//               </NavLink>
+//               <NavLink
+//                 to="/career"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Career
+//               </NavLink>
 //             </div>
 //           </div>
 
-//           {/* PLACEHOLDERS FOR YOUR OTHER MENUS */}
+//           {/* HOSPITAL DROPDOWN */}
 //           <div className="nav-cell dropdown-container">
-//             Hospital ▾
-//              <div className="dropdown-menu">
-//               <div className="dropdown-item">General Hospital</div>
-//               <div className="dropdown-item">E.N.T</div>
-//               <div className="dropdown-item">Audiology and speech Thearapy</div>
-//               <div className="dropdown-item">
-//                 Orthopadic
-//               </div>
-//               <div className="dropdown-item">Physiotherapy</div>
-//               <div className="dropdown-item">opthalmologist</div>
-//               <div className="dropdown-item">Speech and  language theraphy</div>
-//               <div className="dropdown-item">other special clinic/Units</div>
+//             <div
+//               className="dropdown-trigger"
+//               onClick={() => toggleDropdown("hospital")}
+//             >
+//               Hospital ▾
 //             </div>
+//             <div
+//               className={`dropdown-menu ${openDropdown === "hospital" ? "open" : ""}`}
+//             >
+//               <NavLink
+//                 to="/hospital/general"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 General Hospital
+//               </NavLink>
+//               <NavLink
+//                 to="/hospital/ent"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 E.N.T
+//               </NavLink>
+//               <NavLink
+//                 to="/hospital/audiology"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Audiology and Speech Therapy
+//               </NavLink>
+//               <NavLink
+//                 to="/hospital/orthopedic"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Orthopedic
+//               </NavLink>
+//               <NavLink
+//                 to="/hospital/physiotherapy"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Physiotherapy
+//               </NavLink>
+//               <NavLink
+//                 to="/hospital/ophthalmology"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Ophthalmologist
+//               </NavLink>
+//               <NavLink
+//                 to="/hospital/speech-therapy"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Speech and Language Therapy
+//               </NavLink>
+//               <NavLink
+//                 to="/hospital/other-clinics"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Other Special Clinics/Units
+//               </NavLink>
 //             </div>
+//           </div>
 
+//           <NavLink
+//             to="/schools"
+//             className={({ isActive }) =>
+//               isActive ? "nav-cell active" : "nav-cell"
+//             }
+//             onClick={closeMenus}
+//           >
+//             School's ▾
+//           </NavLink>
 
+//           {/* COURSES DROPDOWN */}
+//           <div className="nav-cell dropdown-container">
+//             <div
+//               className="dropdown-trigger"
+//               onClick={() => toggleDropdown("courses")}
+//             >
+//               Courses ▾
+//             </div>
+//             <div
+//               className={`dropdown-menu ${openDropdown === "courses" ? "open" : ""}`}
+//             >
+//               <NavLink
+//                 to="/courses/dhls"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Diploma in hearing language and speech (D.H.L.S)
+//               </NavLink>
+//               <NavLink
+//                 to="/courses/d-ed-spl-ed-hi"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Diploma in Special education (Hearing impairment) D.Ed.Spl.Ed.HI
+//               </NavLink>
+//             </div>
+//           </div>
 
-//           <div className="nav-cell">School's ▾</div>
-//           <div className="nav-cell">Courses ▾</div>
-//           <div className="nav-cell">ACT ADMISSION ▾</div>
-//           <div className="nav-cell">Project ▾</div>
-//           <div className="nav-cell">Schemes ▾</div>
-//           <div className="nav-cell">Staff ▾</div>
-//           <div className="nav-cell">Annual Report ▾</div>
-//           <div className="nav-cell">Events</div>
-//           <div className="nav-cell">Donate ▾</div>
-//           <div className="nav-cell">Contact</div>
+//           {/* ACT ADMISSION DROPDOWN */}
+//           {/* <div className="nav-cell dropdown-container">
+//             <div 
+//               className="dropdown-trigger"
+//               onClick={() => toggleDropdown('admission')}
+//             >
+//               ACT ADMISSION ▾
+//             </div>
+//             <div className={`dropdown-menu ${openDropdown === 'admission' ? 'open' : ''}`}>
+//               <NavLink 
+//                 to="/admission/online-cre" 
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 ACT Organizing RCI recognized 3 days Online CRE Programme
+//               </NavLink>
+//               <NavLink 
+//                 to="/admission/started" 
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 ADMISSION STARTED FOR D.Ed.Spl.Ed.(H.I) & DHLS 2020-2021
+//               </NavLink>
+//             </div>
+//           </div> */}
+//           {/* ACT ADMISSION DROPDOWN */}
+//           <div className="nav-cell dropdown-container">
+//             <div
+//               className="dropdown-trigger"
+//               onClick={() => toggleDropdown("admission")}
+//             >
+//               ACT ADMISSION ▾
+//             </div>
+//             <div
+//               className={`dropdown-menu ${openDropdown === "admission" ? "open" : ""}`}
+//             >
+//               <NavLink
+//                 to="/admission/cre-programme"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 ACT Organizing RCI recognized 3 days Online CRE Programme
+//               </NavLink>
+//               <NavLink
+//                 to="/admission/d-ed-dhls-2020-21"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 ADMISSION STARTED FOR D.Ed.Spl.Ed.(H.I) & DHLS 2020-2021
+//               </NavLink>
+//             </div>
+//           </div>
+
+//           {/* PROJECT DROPDOWN */}
+//           <div className="nav-cell dropdown-container">
+//             <div
+//               className="dropdown-trigger"
+//               onClick={() => toggleDropdown("project")}
+//             >
+//               Project ▾
+//             </div>
+//             <div
+//               className={`dropdown-menu ${openDropdown === "project" ? "open" : ""}`}
+//             >
+//               <NavLink
+//                 to="/projects/central-govt"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Central Govt. Project
+//               </NavLink>
+//             </div>
+//           </div>
+
+//           {/* SCHEMES DROPDOWN */}
+//           <div className="nav-cell dropdown-container">
+//             <div
+//               className="dropdown-trigger"
+//               onClick={() => toggleDropdown("schemes")}
+//             >
+//               Schemes ▾
+//             </div>
+//             <div
+//               className={`dropdown-menu ${openDropdown === "schemes" ? "open" : ""}`}
+//             >
+//               <NavLink
+//                 to="/schemes/adip"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 (ADIP) 2020-21
+//               </NavLink>
+//             </div>
+//           </div>
+
+//           {/* STAFF DROPDOWN */}
+//           <div className="nav-cell dropdown-container">
+//             <div
+//               className="dropdown-trigger"
+//               onClick={() => toggleDropdown("staff")}
+//             >
+//               Staff ▾
+//             </div>
+//             <div
+//               className={`dropdown-menu ${openDropdown === "staff" ? "open" : ""}`}
+//             >
+//               <NavLink
+//                 to="/staff/college-special-education"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 College of Special Education
+//               </NavLink>
+//               <NavLink
+//                 to="/staff/manpower-development"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Manpower Development
+//               </NavLink>
+//             </div>
+//           </div>
+
+//           {/* ANNUAL REPORT DROPDOWN */}
+//           <div className="nav-cell dropdown-container">
+//             <div
+//               className="dropdown-trigger"
+//               onClick={() => toggleDropdown("annual")}
+//             >
+//               Annual Report ▾
+//             </div>
+//             <div
+//               className={`dropdown-menu ${openDropdown === "annual" ? "open" : ""}`}
+//             >
+//               <NavLink
+//                 to="/annual-report/last-four-years"
+//                 className="dropdown-item"
+//                 onClick={closeMenus}
+//               >
+//                 Annual Reports of Last Four Year
+//               </NavLink>
+//             </div>
+//           </div>
+
+//           <NavLink
+//             to="/events"
+//             className={({ isActive }) =>
+//               isActive ? "nav-cell active" : "nav-cell"
+//             }
+//             onClick={closeMenus}
+//           >
+//             Events
+//           </NavLink>
+
+//           <NavLink
+//             to="/donate"
+//             className={({ isActive }) =>
+//               isActive ? "nav-cell active" : "nav-cell"
+//             }
+//             onClick={closeMenus}
+//           >
+//             Donate ▾
+//           </NavLink>
+
+//           <NavLink
+//             to="/contact"
+//             className={({ isActive }) =>
+//               isActive ? "nav-cell active" : "nav-cell"
+//             }
+//             onClick={closeMenus}
+//           >
+//             Contact
+//           </NavLink>
 //         </div>
 //       </nav>
 
 //       {/* ========== INTERNAL CSS ========== */}
 //       <style>
 //         {`
-//         /* -------- TOP BAR -------- */
 //         .top-bar {
 //           background: #1f3b4d;
 //           color: white;
@@ -91,12 +416,15 @@
 //           justify-content: space-between;
 //           padding: 8px 20px;
 //           font-size: 14px;
+//           flex-wrap: wrap;
 //         }
 
-//         /* -------- MAIN HEADER -------- */
 //         .main-header {
 //           padding: 10px 20px;
 //           background: white;
+//           display: flex;
+//           justify-content: space-between;
+//           align-items: center;
 //         }
 
 //         .logo-section {
@@ -116,7 +444,17 @@
 //           color: #000;
 //         }
 
-//         /* -------- TABLE-LIKE NAVBAR -------- */
+//         .mobile-menu-button {
+//           display: none;
+//           background: #1f3b4d;
+//           color: white;
+//           border: none;
+//           font-size: 30px;
+//           padding: 5px 15px;
+//           border-radius: 5px;
+//           cursor: pointer;
+//         }
+
 //         .table-nav {
 //           background: #1f3b4d;
 //         }
@@ -129,13 +467,20 @@
 
 //         .nav-cell {
 //           display: table-cell;
-//           position: relative; /* IMPORTANT for dropdown positioning */
+//           position: relative;
 //           text-align: center;
 //           padding: 12px 8px;
 //           color: white;
 //           font-size: 14px;
+//           text-decoration: none;
 //           cursor: pointer;
 //           border-right: 1px solid rgba(255,255,255,0.2);
+//         }
+
+//         .dropdown-trigger {
+//           width: 100%;
+//           height: 100%;
+//           color: white;
 //         }
 
 //         .nav-cell:last-child {
@@ -143,16 +488,14 @@
 //         }
 
 //         .nav-cell.active {
-//           background: #28a745; /* green like your image */
+//           background: #28a745;
 //           font-weight: bold;
 //         }
 
-//         /* Hover only for non-dropdown items */
 //         .nav-cell:not(.dropdown-container):hover {
 //           background: #25465c;
 //         }
 
-//         /* -------- DROPDOWN (EXACT MATCH) -------- */
 //         .dropdown-container {
 //           position: relative;
 //         }
@@ -162,29 +505,167 @@
 //           top: 100%;
 //           left: 0;
 //           background: #1f3b4d;
-//           width: 240px; /* matches your image closely */
+//           width: 240px;
 //           display: none;
 //           z-index: 1000;
 //         }
 
-//         .dropdown-container:hover .dropdown-menu {
+//         .dropdown-menu.open {
 //           display: block;
 //         }
 
 //         .dropdown-item {
+//           display: block;
 //           padding: 10px 12px;
 //           color: white;
 //           font-size: 14px;
+//           text-decoration: none;
 //           border-bottom: 1px solid rgba(255,255,255,0.2);
-//           cursor: pointer;
-//         }
-
-//         .dropdown-item:last-child {
-//           border-bottom: none;
+//           text-align: left;
 //         }
 
 //         .dropdown-item:hover {
 //           background: #25465c;
+//         }
+
+//         .dropdown-item.active {
+//           background: #28a745;
+//         }
+
+//         /* ========== RESPONSIVE STYLES ========== */
+//         @media (max-width: 1200px) {
+//           .top-address {
+//             display: none;
+//           }
+          
+//           .nav-cell {
+//             font-size: 12px;
+//             padding: 10px 4px;
+//           }
+          
+//           .dropdown-menu {
+//             width: 200px;
+//           }
+          
+//           .dropdown-item {
+//             font-size: 12px;
+//             padding: 8px 10px;
+//           }
+//         }
+
+//         @media (max-width: 992px) {
+//           .top-email {
+//             display: none;
+//           }
+          
+//           h1 {
+//             font-size: 18px;
+//           }
+          
+//           .nav-cell {
+//             font-size: 11px;
+//             padding: 8px 2px;
+//           }
+          
+//           .dropdown-menu {
+//             width: 180px;
+//           }
+//         }
+
+//         @media (max-width: 768px) {
+//           .top-bar {
+//             flex-direction: column;
+//             text-align: center;
+//             gap: 5px;
+//           }
+          
+//           .top-address {
+//             display: block;
+//             font-size: 12px;
+//           }
+          
+//           .mobile-menu-button {
+//             display: block;
+//           }
+          
+//           .table-nav {
+//             display: none;
+//           }
+          
+//           .table-nav.mobile-open {
+//             display: block;
+//           }
+          
+//           .nav-row {
+//             display: flex;
+//             flex-direction: column;
+//           }
+          
+//           .nav-cell {
+//             display: block;
+//             width: 100%;
+//             text-align: left;
+//             padding: 12px 15px;
+//             border-right: none;
+//             border-bottom: 1px solid rgba(255,255,255,0.2);
+//           }
+          
+//           .dropdown-container {
+//             position: relative;
+//           }
+          
+//           .dropdown-trigger {
+//             width: 100%;
+//             display: block;
+//           }
+          
+//           .dropdown-menu {
+//             position: static;
+//             width: 100%;
+//             display: none;
+//             background: #2a4a5e;
+//           }
+          
+//           .dropdown-menu.open {
+//             display: block;
+//           }
+          
+//           .dropdown-item {
+//             padding-left: 30px;
+//           }
+          
+//           h1 {
+//             font-size: 16px;
+//           }
+//         }
+
+//         @media (max-width: 480px) {
+//           .logo-section {
+//             gap: 5px;
+//           }
+          
+//           .logo {
+//             width: 45px;
+//             height: 45px;
+//           }
+          
+//           h1 {
+//             font-size: 14px;
+//           }
+          
+//           .top-bar {
+//             font-size: 12px;
+//           }
+          
+//           .nav-cell {
+//             padding: 10px 12px;
+//             font-size: 13px;
+//           }
+          
+//           .dropdown-item {
+//             font-size: 12px;
+//             padding: 8px 12px 8px 25px;
+//           }
 //         }
 //         `}
 //       </style>
@@ -192,148 +673,438 @@
 //   );
 // };
 
-// export default Header;
-
-import React from "react";
+// export default Header;  // do same for this aslo
+import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import logo from "../assets/logo.png";
 
 const Header = () => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen);
+    setOpenDropdown(null);
+  };
+
+  const toggleDropdown = (menuName) => {
+    if (openDropdown === menuName) {
+      setOpenDropdown(null);
+    } else {
+      setOpenDropdown(menuName);
+    }
+  };
+
+  const closeMenus = () => {
+    setMobileMenuOpen(false);
+    setOpenDropdown(null);
+  };
+
   return (
     <header>
       {/* ========== TOP INFO BAR ========== */}
       <div className="top-bar">
-        <span>📞 020 26855460 / 26856141</span>
-        <span>📧 ayodhyatrust@gmail.com</span>
-        <span>
-          📍 51/2 Vikas Nagar, Near SRPF Gate No-2, Wanwadi, Pune 411040
-        </span>
+        <div className="header-container top-bar-container">
+          <span>📞 020 26855460 / 26856141</span>
+          <span className="top-email">📧 ayodhyatrust@gmail.com</span>
+          <span className="top-address">
+            📍 51/2 Vikas Nagar, Near SRPF Gate No-2, Wanwadi, Pune 411040
+          </span>
+        </div>
       </div>
 
       {/* ========== MAIN HEADER (LOGO + TITLE) ========== */}
       <div className="main-header">
-        <div className="logo-section">
-          <img
-            src={logo}
-            alt="Ayodhya Charitable Trust Logo"
-            className="logo"
-          />
-          <h1>Ayodhya Charitable Trust</h1>
+        <div className="header-container main-header-container">
+          <div className="logo-section">
+            <img
+              src={logo}
+              alt="Ayodhya Charitable Trust Logo"
+              className="logo"
+            />
+            <h1>Ayodhya Charitable Trust</h1>
+          </div>
+
+          {/* ========== MOBILE MENU BUTTON ========== */}
+          <button className="mobile-menu-button" onClick={toggleMobileMenu}>
+            ☰
+          </button>
         </div>
       </div>
 
       {/* ========== NAVBAR WITH ROUTES ========== */}
-      <nav className="table-nav">
-        <div className="nav-row">
-          <NavLink to="/" className="nav-cell">
-            Home
-          </NavLink>
+      <nav className={`table-nav ${mobileMenuOpen ? "mobile-open" : ""}`}>
+        <div className="header-container">
+          <div className="nav-row">
+            <NavLink
+              to="/"
+              className={({ isActive }) =>
+                isActive ? "nav-cell active" : "nav-cell"
+              }
+              onClick={closeMenus}
+            >
+              Home
+            </NavLink>
 
-          {/* ABOUT ACT DROPDOWN */}
-          <div className="nav-cell dropdown-container">
-            About ACT ▾
-
-            <div className="dropdown-menu">
-              <NavLink to="/chairman-message" className="dropdown-item">
-                Chairman Message
-              </NavLink>
-              <NavLink to="/objectives" className="dropdown-item">
-                Objectives
-              </NavLink>
-              <NavLink to="/recognition" className="dropdown-item">
-                Recognition & Affiliation
-              </NavLink>
-              <NavLink to="/management-committee" className="dropdown-item">
-                Management Committee Members
-              </NavLink>
-              <NavLink to="/awards" className="dropdown-item">
-                Awards and Achievement
-              </NavLink>
-              <NavLink to="/career" className="dropdown-item">
-                Career
-              </NavLink>
+            {/* ABOUT ACT DROPDOWN */}
+            <div className="nav-cell dropdown-container">
+              <div
+                className="dropdown-trigger"
+                onClick={() => toggleDropdown("about")}
+              >
+                About ACT ▾
+              </div>
+              <div
+                className={`dropdown-menu ${openDropdown === "about" ? "open" : ""}`}
+              >
+                <NavLink
+                  to="/chairman-message"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Chairman Message
+                </NavLink>
+                <NavLink
+                  to="/objectives"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Objectives
+                </NavLink>
+                <NavLink
+                  to="/recognition"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Recognition & Affiliation
+                </NavLink>
+                <NavLink
+                  to="/management-committee"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Management Committee Members
+                </NavLink>
+                <NavLink
+                  to="/awards"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Awards and Achievement
+                </NavLink>
+                <NavLink
+                  to="/career"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Career
+                </NavLink>
+              </div>
             </div>
-          </div>
 
-          {/* HOSPITAL DROPDOWN */}
-          <div className="nav-cell dropdown-container">
-            Hospital ▾
-            <div className="dropdown-menu">
-              <NavLink to="/hospital/general" className="dropdown-item">
-                General Hospital
-              </NavLink>
-              <NavLink to="/hospital/ent" className="dropdown-item">
-                E.N.T
-              </NavLink>
-              <NavLink to="/hospital/audiology" className="dropdown-item">
-                Audiology and Speech Therapy
-              </NavLink>
-              <NavLink to="/hospital/orthopedic" className="dropdown-item">
-                Orthopedic
-              </NavLink>
-              <NavLink to="/hospital/physiotherapy" className="dropdown-item">
-                Physiotherapy
-              </NavLink>
-              <NavLink to="/hospital/ophthalmology" className="dropdown-item">
-                Ophthalmologist
-              </NavLink>
-              <NavLink to="/hospital/speech-therapy" className="dropdown-item">
-                Speech and Language Therapy
-              </NavLink>
-              <NavLink to="/hospital/other-clinics" className="dropdown-item">
-                Other Special Clinics/Units
-              </NavLink>
+            {/* HOSPITAL DROPDOWN */}
+            <div className="nav-cell dropdown-container">
+              <div
+                className="dropdown-trigger"
+                onClick={() => toggleDropdown("hospital")}
+              >
+                Hospital ▾
+              </div>
+              <div
+                className={`dropdown-menu ${openDropdown === "hospital" ? "open" : ""}`}
+              >
+                <NavLink
+                  to="/hospital/general"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  General Hospital
+                </NavLink>
+                <NavLink
+                  to="/hospital/ent"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  E.N.T
+                </NavLink>
+                <NavLink
+                  to="/hospital/audiology"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Audiology and Speech Therapy
+                </NavLink>
+                <NavLink
+                  to="/hospital/orthopedic"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Orthopedic
+                </NavLink>
+                <NavLink
+                  to="/hospital/physiotherapy"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Physiotherapy
+                </NavLink>
+                <NavLink
+                  to="/hospital/ophthalmology"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Ophthalmologist
+                </NavLink>
+                <NavLink
+                  to="/hospital/speech-therapy"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Speech and Language Therapy
+                </NavLink>
+                <NavLink
+                  to="/hospital/other-clinics"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Other Special Clinics/Units
+                </NavLink>
+              </div>
             </div>
-          </div>
 
-          <NavLink to="/schools" className="nav-cell">
-            School's ▾
-          </NavLink>
-          <NavLink to="/courses" className="nav-cell">
-            Courses ▾
-          </NavLink>
-          <NavLink to="/admission" className="nav-cell">
-            ACT ADMISSION ▾
-          </NavLink>
-          <NavLink to="/projects" className="nav-cell">
-            Project ▾
-          </NavLink>
-          <NavLink to="/schemes" className="nav-cell">
-            Schemes ▾
-          </NavLink>
-          <NavLink to="/staff" className="nav-cell">
-            Staff ▾
-          </NavLink>
-          <NavLink to="/annual-report" className="nav-cell">
-            Annual Report ▾
-          </NavLink>
-          <NavLink to="/events" className="nav-cell">
-            Events
-          </NavLink>
-          <NavLink to="/donate" className="nav-cell">
-            Donate ▾
-          </NavLink>
-          <NavLink to="/contact" className="nav-cell">
-            Contact
-          </NavLink>
+            <NavLink
+              to="/schools"
+              className={({ isActive }) =>
+                isActive ? "nav-cell active" : "nav-cell"
+              }
+              onClick={closeMenus}
+            >
+              School's ▾
+            </NavLink>
+
+            {/* COURSES DROPDOWN */}
+            <div className="nav-cell dropdown-container">
+              <div
+                className="dropdown-trigger"
+                onClick={() => toggleDropdown("courses")}
+              >
+                Courses ▾
+              </div>
+              <div
+                className={`dropdown-menu ${openDropdown === "courses" ? "open" : ""}`}
+              >
+                <NavLink
+                  to="/courses/dhls"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Diploma in hearing language and speech (D.H.L.S)
+                </NavLink>
+                <NavLink
+                  to="/courses/d-ed-spl-ed-hi"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Diploma in Special education (Hearing impairment) D.Ed.Spl.Ed.HI
+                </NavLink>
+              </div>
+            </div>
+
+            {/* ACT ADMISSION DROPDOWN */}
+            <div className="nav-cell dropdown-container">
+              <div
+                className="dropdown-trigger"
+                onClick={() => toggleDropdown("admission")}
+              >
+                ACT ADMISSION ▾
+              </div>
+              <div
+                className={`dropdown-menu ${openDropdown === "admission" ? "open" : ""}`}
+              >
+                <NavLink
+                  to="/admission/cre-programme"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  ACT Organizing RCI recognized 3 days Online CRE Programme
+                </NavLink>
+                <NavLink
+                  to="/admission/d-ed-dhls-2020-21"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  ADMISSION STARTED FOR D.Ed.Spl.Ed.(H.I) & DHLS 2020-2021
+                </NavLink>
+              </div>
+            </div>
+
+            {/* PROJECT DROPDOWN */}
+            <div className="nav-cell dropdown-container">
+              <div
+                className="dropdown-trigger"
+                onClick={() => toggleDropdown("project")}
+              >
+                Project ▾
+              </div>
+              <div
+                className={`dropdown-menu ${openDropdown === "project" ? "open" : ""}`}
+              >
+                <NavLink
+                  to="/projects/central-govt"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Central Govt. Project
+                </NavLink>
+              </div>
+            </div>
+
+            {/* SCHEMES DROPDOWN */}
+            <div className="nav-cell dropdown-container">
+              <div
+                className="dropdown-trigger"
+                onClick={() => toggleDropdown("schemes")}
+              >
+                Schemes ▾
+              </div>
+              <div
+                className={`dropdown-menu ${openDropdown === "schemes" ? "open" : ""}`}
+              >
+                <NavLink
+                  to="/schemes/adip"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  (ADIP) 2020-21
+                </NavLink>
+              </div>
+            </div>
+
+            {/* STAFF DROPDOWN */}
+            <div className="nav-cell dropdown-container">
+              <div
+                className="dropdown-trigger"
+                onClick={() => toggleDropdown("staff")}
+              >
+                Staff ▾
+              </div>
+              <div
+                className={`dropdown-menu ${openDropdown === "staff" ? "open" : ""}`}
+              >
+                <NavLink
+                  to="/staff/college-special-education"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  College of Special Education
+                </NavLink>
+                <NavLink
+                  to="/staff/manpower-development"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Manpower Development
+                </NavLink>
+              </div>
+            </div>
+
+            {/* ANNUAL REPORT DROPDOWN */}
+            <div className="nav-cell dropdown-container">
+              <div
+                className="dropdown-trigger"
+                onClick={() => toggleDropdown("annual")}
+              >
+                Annual Report ▾
+              </div>
+              <div
+                className={`dropdown-menu ${openDropdown === "annual" ? "open" : ""}`}
+              >
+                <NavLink
+                  to="/annual-report/last-four-years"
+                  className="dropdown-item"
+                  onClick={closeMenus}
+                >
+                  Annual Reports of Last Four Year
+                </NavLink>
+              </div>
+            </div>
+
+            <NavLink
+              to="/events"
+              className={({ isActive }) =>
+                isActive ? "nav-cell active" : "nav-cell"
+              }
+              onClick={closeMenus}
+            >
+              Events
+            </NavLink>
+
+            <NavLink
+              to="/donate"
+              className={({ isActive }) =>
+                isActive ? "nav-cell active" : "nav-cell"
+              }
+              onClick={closeMenus}
+            >
+              Donate
+            </NavLink>
+
+            <NavLink
+              to="/contact"
+              className={({ isActive }) =>
+                isActive ? "nav-cell active" : "nav-cell"
+              }
+              onClick={closeMenus}
+            >
+              Contact
+            </NavLink>
+          </div>
         </div>
       </nav>
 
-      {/* ========== INTERNAL CSS (UNCHANGED) ========== */}
+      {/* ========== IMPROVED CSS WITH MAX-WIDTH ========== */}
       <style>
         {`
-        .top-bar {
-          background: #1f3b4d;
-          color: white;
-          display: flex;
-          justify-content: space-between;
-          padding: 8px 20px;
-          font-size: 14px;
+        /* ========== GLOBAL HEADER CONTAINER ========== */
+        .header-container {
+          width: 100%;
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 0 20px;
         }
 
+        /* ========== TOP BAR ========== */
+        .top-bar {
+          background: #49688e;
+          color: white;
+          display: flex;
+          justify-content: center;
+          width: 100%;
+        }
+
+        .top-bar-container {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 8px 20px;
+          font-size: 14px;
+          flex-wrap: wrap;
+        }
+
+        /* ========== MAIN HEADER ========== */
         .main-header {
-          padding: 10px 20px;
+          padding: 0;
           background: white;
+          display: flex;
+          justify-content: center;
+          width: 100%;
+        }
+
+        .main-header-container {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 10px 20px;
         }
 
         .logo-section {
@@ -351,28 +1122,52 @@ const Header = () => {
           font-size: 22px;
           margin: 0;
           color: #000;
+          white-space: nowrap;
         }
 
+        .mobile-menu-button {
+          display: none;
+          background: #1f3b4d;
+          color: white;
+          border: none;
+          font-size: 30px;
+          padding: 5px 15px;
+          border-radius: 5px;
+          cursor: pointer;
+        }
+
+        /* ========== NAVIGATION ========== */
         .table-nav {
           background: #1f3b4d;
+          display: flex;
+          justify-content: center;
+          width: 100%;
         }
 
         .nav-row {
-          display: table;
+          display: flex;
+          flex-wrap: wrap;
           width: 100%;
-          border-collapse: collapse;
+          justify-content: space-between;
         }
 
         .nav-cell {
-          display: table-cell;
           position: relative;
           text-align: center;
-          padding: 12px 8px;
+          padding: 12px 12px;
           color: white;
           font-size: 14px;
           text-decoration: none;
           cursor: pointer;
           border-right: 1px solid rgba(255,255,255,0.2);
+          display: inline-block;
+          white-space: nowrap;
+        }
+
+        .dropdown-trigger {
+          width: 100%;
+          height: 100%;
+          color: white;
         }
 
         .nav-cell:last-child {
@@ -397,26 +1192,301 @@ const Header = () => {
           top: 100%;
           left: 0;
           background: #1f3b4d;
-          width: 240px;
+          min-width: 240px;
           display: none;
           z-index: 1000;
+          box-shadow: 0 8px 16px rgba(0,0,0,0.2);
         }
 
-        .dropdown-container:hover .dropdown-menu {
+        .dropdown-menu.open {
           display: block;
         }
 
         .dropdown-item {
           display: block;
-          padding: 10px 12px;
+          padding: 12px 16px;
           color: white;
           font-size: 14px;
           text-decoration: none;
           border-bottom: 1px solid rgba(255,255,255,0.2);
+          text-align: left;
+          white-space: nowrap;
         }
 
         .dropdown-item:hover {
           background: #25465c;
+        }
+
+        .dropdown-item.active {
+          background: #28a745;
+        }
+
+        /* ========== RESPONSIVE BREAKPOINTS ========== */
+        
+        /* Desktop Large (1200px and above) */
+        @media (min-width: 1201px) {
+          .nav-cell {
+            padding: 12px 16px;
+            font-size: 14px;
+          }
+        }
+
+        /* Desktop Medium (1024px - 1200px) */
+        @media (max-width: 1200px) {
+          .header-container {
+            max-width: 1140px;
+            padding: 0 15px;
+          }
+          
+          .top-address {
+            display: none;
+          }
+          
+          .nav-cell {
+            font-size: 13px;
+            padding: 12px 10px;
+          }
+          
+          .dropdown-menu {
+            min-width: 220px;
+          }
+        }
+
+        /* Desktop Small (992px - 1024px) */
+        @media (max-width: 1024px) {
+          .header-container {
+            max-width: 960px;
+          }
+          
+          .nav-cell {
+            font-size: 12px;
+            padding: 12px 8px;
+          }
+          
+          .dropdown-menu {
+            min-width: 200px;
+          }
+        }
+
+        /* Tablet Landscape (768px - 992px) */
+        @media (max-width: 992px) {
+          .header-container {
+            max-width: 720px;
+          }
+          
+          .top-email {
+            display: none;
+          }
+          
+          h1 {
+            font-size: 20px;
+          }
+          
+          .nav-cell {
+            font-size: 11px;
+            padding: 12px 6px;
+          }
+          
+          .dropdown-menu {
+            min-width: 200px;
+          }
+          
+          .dropdown-item {
+            font-size: 12px;
+            padding: 10px 12px;
+          }
+        }
+
+        /* Tablet Portrait (576px - 768px) */
+        @media (max-width: 768px) {
+          .header-container {
+            max-width: 540px;
+            padding: 0 15px;
+          }
+          
+          .top-bar-container {
+            flex-direction: column;
+            text-align: center;
+            gap: 5px;
+          }
+          
+          .top-address {
+            display: block;
+            font-size: 12px;
+            white-space: normal;
+          }
+          
+          .top-email {
+            display: block;
+          }
+          
+          .mobile-menu-button {
+            display: block;
+          }
+          
+          .table-nav {
+            display: none;
+          }
+          
+          .table-nav.mobile-open {
+            display: flex;
+          }
+          
+          .nav-row {
+            flex-direction: column;
+            width: 100%;
+          }
+          
+          .nav-cell {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 14px 20px;
+            border-right: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            white-space: normal;
+          }
+          
+          .dropdown-container {
+            position: relative;
+          }
+          
+          .dropdown-trigger {
+            width: 100%;
+            display: block;
+          }
+          
+          .dropdown-menu {
+            position: static;
+            width: 100%;
+            min-width: 100%;
+            display: none;
+            background: #2a4a5e;
+            box-shadow: none;
+          }
+          
+          .dropdown-menu.open {
+            display: block;
+          }
+          
+          .dropdown-item {
+            padding: 12px 20px 12px 35px;
+            white-space: normal;
+            font-size: 13px;
+          }
+          
+          h1 {
+            font-size: 18px;
+          }
+        }
+
+        /* Mobile Large (480px - 576px) */
+        @media (max-width: 576px) {
+          .header-container {
+            max-width: 100%;
+            padding: 0 12px;
+          }
+          
+          .logo {
+            width: 50px;
+            height: 50px;
+          }
+          
+          h1 {
+            font-size: 16px;
+          }
+          
+          .nav-cell {
+            padding: 12px 16px;
+            font-size: 13px;
+          }
+        }
+
+        /* Mobile Small (below 480px) */
+        @media (max-width: 480px) {
+          .logo-section {
+            gap: 8px;
+          }
+          
+          .logo {
+            width: 45px;
+            height: 45px;
+          }
+          
+          h1 {
+            font-size: 14px;
+            white-space: normal;
+            line-height: 1.2;
+          }
+          
+          .top-bar-container {
+            font-size: 12px;
+            padding: 8px 12px;
+          }
+          
+          .nav-cell {
+            padding: 12px 16px;
+            font-size: 13px;
+          }
+          
+          .dropdown-item {
+            padding: 10px 16px 10px 30px;
+            font-size: 12px;
+          }
+          
+          .mobile-menu-button {
+            font-size: 26px;
+            padding: 4px 12px;
+          }
+        }
+
+        /* Mobile Extra Small (below 360px) */
+        @media (max-width: 360px) {
+          .logo {
+            width: 40px;
+            height: 40px;
+          }
+          
+          h1 {
+            font-size: 12px;
+          }
+          
+          .nav-cell {
+            padding: 10px 14px;
+            font-size: 12px;
+          }
+        }
+
+        /* ========== HOVER EFFECTS FOR DESKTOP ========== */
+        @media (min-width: 769px) {
+          .dropdown-container:hover .dropdown-menu {
+            display: block;
+          }
+          
+          .dropdown-trigger:hover {
+            background: #25465c;
+          }
+        }
+
+        /* ========== ACCESSIBILITY ========== */
+        .nav-cell:focus-visible,
+        .dropdown-item:focus-visible,
+        .mobile-menu-button:focus-visible {
+          outline: 2px solid #28a745;
+          outline-offset: 2px;
+        }
+
+        /* ========== PRINT STYLES ========== */
+        @media print {
+          .table-nav,
+          .mobile-menu-button,
+          .top-bar {
+            display: none;
+          }
+          
+          .main-header {
+            border-bottom: 1px solid #000;
+          }
         }
         `}
       </style>

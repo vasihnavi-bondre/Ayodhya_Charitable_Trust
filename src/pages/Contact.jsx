@@ -35,7 +35,7 @@
 // export default Contact;
 
 // import CollegeOfSpecialEducation from "../Components/CollegeOfSpecialEducation";
-import Archives from "../Components/Archives";
+// import Archives from "../Components/Archives";
 import ContactUs from "../Components/ContactUs";
 
 function Contact() {
@@ -43,7 +43,7 @@ function Contact() {
     <>
       {/* <CollegeOfSpecialEducation /> */}
       <ContactUs/>
-      <Archives />
+      {/* <Archives /> */}
     </>
   );
 }

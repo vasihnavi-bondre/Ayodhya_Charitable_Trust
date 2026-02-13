@@ -10,9 +10,12 @@ const ChairmanMessage = () => {
         {`
         .page-wrapper{
           width:100%;
+          max-width:1200px;
           padding:40px 60px;
-          font-family: Arial, Helvetica, sans-serif;
+          // font-family: Arial, Helvetica, sans-serif;
+          font-family: 'Open Sans', sans-serif;
           box-sizing:border-box;
+          margin:0 auto;
         }
         .heading{
           font-size:28px;
@@ -47,7 +50,7 @@ const ChairmanMessage = () => {
           color:#000;
         }
         .text-content{
-          font-size:15px;
+          font-size:18px;
           line-height:1.6;
           color:#000;
         }
